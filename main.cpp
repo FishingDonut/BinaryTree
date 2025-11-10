@@ -1,7 +1,5 @@
-#include <iostream>
-#include <ostream>
-#include "./structs/no.cpp"
 #include "./structs/tree.cpp"
+#include <iostream>
 
 int main() {
 
@@ -19,5 +17,8 @@ int main() {
 
     tree.print_bst();
 
+    NoTree<int>* n = tree.search_bst(7);
+
+    std::cout << n->data << endl;
     return 0;
 }
