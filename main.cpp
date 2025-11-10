@@ -4,18 +4,20 @@
 #include "./structs/tree.cpp"
 
 int main() {
-    std::cout << "Hello World!" << std::endl;
 
-    Tree<int> miniTree = Tree<int>( NULL, nullptr, nullptr);
+    Tree<int> tree;
 
-    const int TAM = 9;
+    tree.insert_bst(4);
+    tree.insert_bst(6);
+    tree.insert_bst(3);
+    tree.insert_bst(1);
+    tree.insert_bst(7);
+    tree.insert_bst(2);
+    tree.insert_bst(9);
+    tree.insert_bst(8);
+    tree.insert_bst(5);
 
-    int list[TAM] = {5, 2, 7, 6, 1, 3, 9, 4, 8};
+    tree.print_bst();
 
-    for (int i = 0; i < TAM; i++) {
-        miniTree.insert_bst(list[i]);
-    }
-
-    miniTree.printTree();
     return 0;
 }

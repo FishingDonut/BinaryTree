@@ -1,100 +1,41 @@
+#pragma once
 #include <iostream>
+#include "noTree.cpp"
 
 using namespace std;
 
 template<typename T>
 struct Tree {
-    T data;
+    NoTree<T> *root;
 
-    Tree<T> *left;
-    Tree<T> *right;
-
-    explicit Tree(T data, Tree *l, Tree *r) : data(data), left(l), right(r) {
-    }
-
-    void insertL(T x) {
-        if (left == nullptr) {
-            Tree *aux = new Tree<T>(x, nullptr, nullptr);
-            left = aux;
-            delete aux;
-            return;
-        }
-
-        if (right == nullptr) {
-            Tree *aux = new Tree<T>(x, nullptr, nullptr);
-            right = aux;
-            delete aux;
-            return;
-        }
-
-        left->insertL(x);
-    }
-
-    void insertR(T x) {
-        if (right == nullptr) {
-            Tree *aux = new Tree<T>(x, nullptr, nullptr);
-            right = aux;
-            delete aux;
-            return;
-        }
-
-        if (left == nullptr) {
-            Tree *aux = new Tree<T>(x, nullptr, nullptr);
-            left = aux;
-            delete aux;
-            return;
-        }
-
-        right->insertR(x);
+    explicit Tree() : root(nullptr) {
     }
 
     void insert_bst(T x) {
-        if (!data) { data = x; }
+        insert_bst_aux(root, x);
+    }
 
-        if (x == data) { return; }
+    void print_bst() {
+        print_bst_aux(root);
+    }
 
-        if (x < data) {
-            if (left == nullptr) {
-                left = new Tree<T>(x, nullptr, nullptr);
-            } else {
-                left->insert_bst(x);
-            }
-            return;
+private:
+    void insert_bst_aux(NoTree<T> *&no, T x) {
+        if (no == nullptr) { no = new NoTree<T>(x); }
+
+        if (x < no->data) {
+            insert_bst_aux(no->left, x);
         }
-
-        if (x > data) {
-            if (right == nullptr) {
-                right = new Tree<T>(x, nullptr, nullptr);
-            } else {
-                right->insert_bst(x);
-            }
-            return;
+        if (x > no->data) {
+            insert_bst_aux(no->right, x);
         }
     }
 
-    void printTree() {
-        cout << endl << "=======" << endl;
-        cout << "Root: " << data << endl;
-        cout << "  / \\" << endl;
+    void print_bst_aux(NoTree<T> *&no) {
+        if (no == nullptr) { return; }
 
-        if (left != nullptr) {
-            cout << left->data << "  ";
-        } else {
-            cout << "N/D" << "  ";
-        }
-
-        if (right != nullptr) {
-            cout << right->data << endl;
-        } else {
-            cout << "N/D" << endl;
-        }
-
-        if (left != nullptr) {
-            left->printTree();
-        }
-
-        if (right != nullptr) {
-            right->printTree();
-        }
+        cout << no->data << "\n";
+        print_bst_aux(no->left);
+        print_bst_aux(no->right);
     }
 };
