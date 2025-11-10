@@ -20,5 +20,11 @@ int main() {
     NoTree<int>* n = tree.search_bst(7);
 
     std::cout << n->data << endl;
+
+    std::cout << "============================" << endl;
+
+    tree.delete_bst(7);
+    tree.print_bst();
+
     return 0;
 }
